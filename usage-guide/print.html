@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-312a8c40.js";
+            window.path_to_searchindex_js = "searchindex-5cf13383.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-d147fdf9.js"></script>
@@ -319,9 +319,8 @@ for certificate validation.</p>
 <tr><th>version</th><th>TLS1.0</th><th>TLS1.1</th><th>TLS1.2</th><th>TLS1.3</th><th>AES-CBC</th><th>AES-GCM</th><th>CHACHAPOLY</th><th>3DES</th><th>RC4</th><th>DHE</th><th>ECDHE</th><th>RSA kx</th></tr>
 </thead>
 <tbody>
-<tr><td>default</td><td></td><td></td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td></td><td></td><td></td><td>X</td><td></td></tr>
-<tr><td>default_fips</td><td></td><td></td><td>X</td><td>X</td><td>X</td><td>X</td><td></td><td></td><td></td><td></td><td>X</td><td></td></tr>
-<tr><td>default_tls13</td><td></td><td></td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td></td><td></td><td></td><td>X</td><td></td></tr>
+<tr><td>default</td><td></td><td></td><td>X</td><td>X</td><td></td><td>X</td><td>X</td><td></td><td></td><td></td><td>X</td><td></td></tr>
+<tr><td>default_fips</td><td></td><td></td><td>X</td><td>X</td><td></td><td>X</td><td></td><td></td><td></td><td></td><td>X</td><td></td></tr>
 <tr><td>20240501</td><td></td><td></td><td>X</td><td></td><td>X</td><td>X</td><td></td><td></td><td></td><td></td><td>X</td><td></td></tr>
 <tr><td>20240502</td><td></td><td></td><td>X</td><td></td><td>X</td><td>X</td><td></td><td></td><td></td><td></td><td>X</td><td></td></tr>
 <tr><td>20240503</td><td></td><td></td><td>X</td><td>X</td><td>X</td><td>X</td><td></td><td></td><td></td><td></td><td>X</td><td></td></tr>
@@ -349,7 +348,7 @@ for certificate validation.</p>
 </tbody>
 </table>
 </div>
-<p>The “default”, “default_tls13”, and “default_fips” versions are special in that they will be updated with future s2n-tls changes to keep up-to-date with current security best practices. Ciphersuites, protocol versions, and other options may be added or removed, or their internal order of preference might change. <strong>Warning</strong>: this means that the default policies may change as a result of library updates, which could break peers that rely on legacy options.</p>
+<p>The “default” and “default_fips” versions are special in that they will be updated with future s2n-tls changes to keep up-to-date with current security best practices. Ciphersuites, protocol versions, and other options may be added or removed, or their internal order of preference might change. <strong>Warning</strong>: this means that the default policies may change as a result of library updates, which could break peers that rely on legacy options.</p>
 <p>In contrast, numbered or dated versions are fixed and will never change.</p>
 <p>The numbered equivalents for the named policies for the current version and
 historical s2n versions are in the “Named Policy History” below. The current
@@ -357,10 +356,10 @@ matching fixed versions are:</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>“default”</th><th>“default_fips”</th><th>“default_tls13”</th><th>“rfc9151”</th></tr>
+<tr><th>“default”</th><th>“default_fips”</th><th>“rfc9151”</th></tr>
 </thead>
 <tbody>
-<tr><td>20251014</td><td>20251015</td><td>20240503</td><td>20251013</td></tr>
+<tr><td>20251014</td><td>20251015</td><td>20251013</td></tr>
 </tbody>
 </table>
 </div>
@@ -385,7 +384,6 @@ Like the default policies, this policy may also change if the source RFC definit
 <tbody>
 <tr><td>default</td><td>X</td><td>X</td><td></td><td>X</td></tr>
 <tr><td>default_fips</td><td>X</td><td>X</td><td></td><td>X</td></tr>
-<tr><td>default_tls13</td><td>X</td><td>X</td><td></td><td>X</td></tr>
 <tr><td>20240501</td><td>X</td><td>X</td><td></td><td>X</td></tr>
 <tr><td>20240502</td><td>X</td><td>X</td><td></td><td>X</td></tr>
 <tr><td>20240503</td><td>X</td><td>X</td><td></td><td>X</td></tr>
@@ -423,7 +421,6 @@ Like the default policies, this policy may also change if the source RFC definit
 <tbody>
 <tr><td>default</td><td>X</td><td>X</td><td>X</td></tr>
 <tr><td>default_fips</td><td>X</td><td>X</td><td></td></tr>
-<tr><td>default_tls13</td><td>X</td><td>X</td><td>X</td></tr>
 <tr><td>20240501</td><td>X</td><td>X</td><td>X</td></tr>
 <tr><td>20240502</td><td>X</td><td>X</td><td></td></tr>
 <tr><td>20240503</td><td>X</td><td>X</td><td>X</td></tr>
@@ -454,13 +451,13 @@ Like the default policies, this policy may also change if the source RFC definit
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Version</th><th>“default”</th><th>“default_fips”</th><th>“default_tls13”</th><th>“rfc9151”</th></tr>
+<tr><th>Version</th><th>“default”</th><th>“default_fips”</th><th>“rfc9151”</th></tr>
 </thead>
 <tbody>
-<tr><td>v1.6.0</td><td>20251014</td><td>20251015</td><td>20240503</td><td>20251013</td></tr>
-<tr><td>v1.5.25</td><td>20240501</td><td>20240502</td><td>20240503</td><td>20250429</td></tr>
-<tr><td>v1.4.16</td><td>20240501</td><td>20240502</td><td>20240503</td><td>(*)</td></tr>
-<tr><td>Older</td><td>20170210</td><td>20240416</td><td>20240417</td><td>(*)</td></tr>
+<tr><td>v1.6.0</td><td>20251014</td><td>20251015</td><td>20251013</td></tr>
+<tr><td>v1.5.25</td><td>20240501</td><td>20240502</td><td>20250429</td></tr>
+<tr><td>v1.4.16</td><td>20240501</td><td>20240502</td><td>(*)</td></tr>
+<tr><td>Older</td><td>20170210</td><td>20240416</td><td>(*)</td></tr>
 </tbody>
 </table>
 </div>
@@ -686,29 +683,37 @@ translate this into a retriable blocking error by setting <code>errno</code> to 
 <code>S2N_ERR_T_BLOCKED</code> as expected.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="tls-record-sizes"><a class="header" href="#tls-record-sizes">TLS Record Sizes</a></h1>
-<h2 id="throughput-vs-latency"><a class="header" href="#throughput-vs-latency">Throughput vs Latency</a></h2>
-<p>When sending data, s2n-tls uses a default maximum record size which experimentation
-has suggested provides a reasonable balance of performance and throughput.</p>
-<p><code>s2n_connection_prefer_throughput()</code> can be called to increase the record size, which
+<p>The TLS protocol includes a record protocol, which specifies how to chunk TLS messages and
+application data. A higher maximum record size has different tradeoffs than a lower
+maximum record size in s2n-tls. For this reason, s2n-tls has several different APIs
+for configuring this value.</p>
+<h2 id="sending-data"><a class="header" href="#sending-data">Sending data</a></h2>
+<p>When sending data, s2n-tls uses a default maximum record size of 8kb for historical reasons.</p>
+<p><code>s2n_connection_prefer_throughput()</code> can be called to increase the max record size, which
 minimizes overhead. It also increases s2n-tls’s memory usage.</p>
-<p><code>s2n_connection_prefer_low_latency()</code> can be called to decrease the record size, which
+<p><code>s2n_connection_prefer_low_latency()</code> can be called to decrease the max record size, which
 allows the receiver to decrypt the data faster. It also decreases s2n-tls’s memory usage.</p>
-<p>These options only affect the size of the records that s2n-tls sends, not the behavior
-of the peer.</p>
-<h2 id="maximum-fragment-length"><a class="header" href="#maximum-fragment-length">Maximum Fragment Length</a></h2>
-<p>The maximum number of bytes that can be sent in a TLS record is called the “maximum fragment length”,
-and is set to 2^14 bytes by default. Regardless of the maximum record size that s2n-tls
-uses when sending, it may receive records containing up to 2^14 bytes of plaintext.</p>
-<p>A client can request a lower maximum fragment length by calling <code>s2n_config_send_max_fragment_length()</code>,
-reducing the size of TLS records sent and providing benefits similar to <code>s2n_connection_prefer_low_latency()</code>.
-However, many TLS servers either ignore these requests or handle them incorrectly, so a client should
-never assume that a lower maximum fragment length will be honored. If a server accepts the requested
-maximum fragment length, the client will respect that maximum when sending.</p>
-<p>By default, an s2n-tls server will ignore a client’s requested maximum fragment length.
-If <code>s2n_config_accept_max_fragment_length()</code> is called, the server will respect the client’s requested
-maximum fragment length when sending, but will not reject client records with a larger fragment size.</p>
-<p>If a maximum fragment length is negotiated during the connection, it will override the behavior
-configured by <code>s2n_connection_prefer_throughput()</code> and <code>s2n_connection_prefer_low_latency()</code>.</p>
+<p><code>s2n_config_set_max_fragment_length()</code> controls the maximum plaintext fragment that can be sent.
+The corresponding encrypted record carrying this fragment will be sized slightly larger than
+the max_fragment_length, due to encryption and record protocol overhead.
+This API will also change how much memory s2n-tls allocates internally.</p>
+<h2 id="receiving-data"><a class="header" href="#receiving-data">Receiving data</a></h2>
+<p>s2n-tls may receive records containing up to 2^14 bytes of plaintext regardless of any settings
+for sending data.</p>
+<p>A client can call <code>s2n_config_send_max_fragment_length()</code> to indicate a lower preferred
+maximum plaintext size to the peer, and reduce the maximum size of TLS records sent. Specifically,
+it does this through the RFC 6066 defined maximum fragment length extension, which standardizes
+several maximum plaintext lengths. This RFC was designed to negotiate small record sizes for
+memory-constrained clients. However, many TLS servers either ignore this extension or
+handle it incorrectly, so a client should not assume that its requested maximum plaintext
+fragment length will be honored.</p>
+<p>By default, an s2n-tls server will ignore a client’s requested maximum plaintext fragment length.
+Call <code>s2n_config_accept_max_fragment_length()</code> to make an s2n-tls server respect a client’s
+maximum plaintext fragment length when sending data. This setting will not make a server reject
+client records with a larger fragment size.</p>
+<p>If a maximum plaintext fragment length is negotiated during the connection, it will override the behavior
+configured by <code>s2n_connection_prefer_throughput()</code>, <code>s2n_connection_prefer_low_latency()</code>, and
+<code>s2n_config_set_max_fragment_length()</code>.</p>
 <h2 id="dynamic-record-sizing"><a class="header" href="#dynamic-record-sizing">Dynamic Record Sizing</a></h2>
 <p>Sending smaller records at the beginning of a connection can decrease first byte latency,
 particularly if TCP slow start is used.</p>
@@ -868,6 +873,7 @@ for details about proper SSLv2 ClientHello parsing.</p>
 <h2 id="configuring-external-pre-shared-keys"><a class="header" href="#configuring-external-pre-shared-keys">Configuring External Pre-Shared Keys</a></h2>
 <p>Both clients and servers will need to create and append a PSK to a connection in order to negotiate that PSK. Call <code>s2n_external_psk_new()</code> to allocate memory for a PSK object. Call <code>s2n_psk_set_identity()</code> to set a unique identifier for the PSK. Note that this identity will be transmitted over the network unencrypted, so do not include any confidential information in it. Call <code>s2n_psk_set_secret()</code> to set the secret value for a given PSK. Deriving a shared secret from a password or other low-entropy source is <em>not</em> secure and is subject to dictionary attacks. See <a href="https://www.rfc-editor.org/rfc/rfc9257.html#name-recommendations-for-externa">this RFC</a> for more guidelines on creating a secure PSK secret. Call <code>s2n_psk_set_hmac()</code> to change the hmac algorithm (defaults to <strong>S2N_PSK_HMAC_SHA256</strong>) for a given PSK. Note that the hmac algorithm may influence server cipher-suite selection.</p>
 <p>Call <code>s2n_connection_append_psk()</code> to append the newly created PSK to the connection. Both the server and client should call this API to add PSKs to their connection. PSKs that are appended first will be preferred over PSKs appended last unless custom PSK selection logic is implemented. Use <code>s2n_psk_free()</code> to free the memory allocated for a PSK once you have associated it with a connection.</p>
+<p>All PSKs must be appended before a PSK is chosen for the connection. Once the handshake, or a <code>s2n_psk_selection_callback</code>, has chosen a PSK, <code>s2n_connection_append_psk()</code> fails with <strong>S2N_ERR_INVALID_STATE</strong>.</p>
 <p>External PSKs and Session Resumption cannot both be used in TLS13. Therefore, users must pick which mode they are using by calling <code>s2n_config_set_psk_mode()</code> prior to the handshake. Additionally, <code>s2n_connection_set_psk_mode()</code> overrides the PSK mode set on the config for a particular connection.</p>
 <h2 id="selecting-a-pre-shared-key"><a class="header" href="#selecting-a-pre-shared-key">Selecting a Pre-Shared Key</a></h2>
 <p>By default, a server chooses the first identity in its PSK list that also appears in the client’s PSK list. The <code>s2n_psk_selection_callback</code> is available if you would like to implement your own PSK selection logic. Currently, this callback is not asynchronous. Call <code>s2n_config_set_psk_selection_callback()</code> to associate your <code>s2n_psk_selection_callback</code> with a config.</p>
@@ -1146,7 +1152,7 @@ Listening on localhost:8000
 </code></pre>
 <h3 id="security-policy"><a class="header" href="#security-policy">Security Policy</a></h3>
 <p>Post-quantum algorithms are enabled by configuring a security policy (see <a href="#security-policies">Security Policies</a>) that supports post-quantum algorithms.</p>
-<p>“default_pq” is the equivalent of “default_tls13”, but with PQ support. Like the other default policies, “default_pq” may change as a result of library updates. The fixed, numbered equivalent of “default_pq” is currently “20250721”. For previous defaults, see the “Default Policy History” section below.</p>
+<p>Post quantum algorithms are enabled in the “default” policy. For previous defaults, see the “Default Policy History” section below.</p>
 <p>“cnsa_2” is derived from <a href="https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/">Commercial National Security Algorithm (CNSA) Suite Profile for TLS 1.3</a>. This is a TLS 1.3 PQ only policy that requires pure ML-KEM-1024 for key exchange and ML-DSA-87 for signature and certificate verification.</p>
 <p>“cnsa_1_2_interop” is a transitional policy from CNSA 1.0 / RFC 9151 (non-PQ) to CNSA 2.0 (PQ only). It combines all the supported algorithms in the “cnsa_2” and “rfc9151” (see <a href="#security-policies">Security Policies</a>) policies. Like other default policies, these CNSA policies are subject to the source RFC definition changes.</p>
 <p>Other available PQ policies are compared in the tables below.</p>
@@ -1157,7 +1163,7 @@ Listening on localhost:8000
 <tr><th>Version</th><th>x25519+mlkem768</th><th>secp256r1+mlkem768</th><th>secp384r1+mlkem1024</th><th>mlkem1024</th></tr>
 </thead>
 <tbody>
-<tr><td>default_pq / 20250721</td><td>X</td><td>X</td><td>X</td><td></td></tr>
+<tr><td>default / 20251014</td><td>X</td><td>X</td><td>X</td><td></td></tr>
 <tr><td>20250512</td><td>X</td><td>X</td><td></td><td></td></tr>
 <tr><td>cnsa_2</td><td></td><td></td><td></td><td>X</td></tr>
 <tr><td>cnsa_1_2_interop</td><td></td><td></td><td></td><td>X</td></tr>
@@ -1171,7 +1177,7 @@ Listening on localhost:8000
 <tr><th>Version</th><th>ML-DSA</th><th>ECDSA</th><th>RSA</th><th>RSA-PSS</th><th>Legacy SHA1</th></tr>
 </thead>
 <tbody>
-<tr><td>default_pq / 20250721</td><td>X</td><td>X</td><td>X</td><td>X</td><td></td></tr>
+<tr><td>default / 20251014</td><td>X</td><td>X</td><td>X</td><td>X</td><td></td></tr>
 <tr><td>20250512</td><td>X</td><td>X</td><td>X</td><td>X</td><td></td></tr>
 <tr><td>cnsa_2</td><td>87</td><td></td><td></td><td></td><td></td></tr>
 <tr><td>cnsa_1_2_interop</td><td>87</td><td>X</td><td>X</td><td>X</td><td></td></tr>
@@ -1187,7 +1193,7 @@ Listening on localhost:8000
 <tr><th>Version</th><th>secp256r1</th><th>x25519</th><th>secp384r1</th><th>secp521r1</th><th>DHE</th><th>RSA</th></tr>
 </thead>
 <tbody>
-<tr><td>default_pq / 20250721</td><td>X</td><td>X</td><td>X</td><td>X</td><td></td><td></td></tr>
+<tr><td>default / 20251014</td><td>X</td><td>X</td><td>X</td><td>X</td><td></td><td></td></tr>
 <tr><td>20250512</td><td>X</td><td>X</td><td>X</td><td>X</td><td></td><td></td></tr>
 <tr><td>cnsa_1_2_interop</td><td></td><td></td><td>X</td><td></td><td></td><td></td></tr>
 </tbody>
@@ -1200,7 +1206,7 @@ Listening on localhost:8000
 <tr><th>Version</th><th>AES-CBC</th><th>AES-GCM</th><th>CHACHAPOLY</th><th>3DES</th></tr>
 </thead>
 <tbody>
-<tr><td>default_pq / 20250721</td><td>X</td><td>X</td><td>X</td><td></td></tr>
+<tr><td>default / 20251014</td><td>X</td><td>X</td><td>X</td><td></td></tr>
 <tr><td>20250512</td><td>X</td><td>X</td><td>X</td><td></td></tr>
 <tr><td>cnsa_2</td><td></td><td>X</td><td></td><td></td></tr>
 <tr><td>cnsa_1_2_interop</td><td></td><td>X</td><td></td><td></td></tr>
@@ -1214,7 +1220,7 @@ Listening on localhost:8000
 <tr><th>Version</th><th>1.2</th><th>1.3</th></tr>
 </thead>
 <tbody>
-<tr><td>default_pq / 20250721</td><td>X</td><td>X</td></tr>
+<tr><td>default / 20251014</td><td>X</td><td>X</td></tr>
 <tr><td>20250512</td><td>X</td><td>X</td></tr>
 <tr><td>cnsa_2</td><td></td><td>X</td></tr>
 <tr><td>cnsa_1_2_interop</td><td>X</td><td>X</td></tr>
