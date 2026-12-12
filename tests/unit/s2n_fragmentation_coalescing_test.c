@@ -417,5 +417,55 @@ int main(int argc, char **argv)
         EXPECT_EQUAL(s2n_stuffer_data_available(&conn->alert_in), 0);
     };
 
+    /* Test: a trailing byte after ServerHelloDone must be rejected, not buffered
+     * as the start of the client's own ClientKeyExchange.
+     *
+     * Processing ServerHelloDone advances the state machine to CLIENT_KEY, a
+     * message the client sends. A byte still pending in the same record is too
+     * short to be a complete handshake header, so without the writer-turn check
+     * it is buffered into conn->handshake.io and later sent in place of the
+     * ClientKeyExchange, skipping key derivation. The client must instead reject
+     * the record with a protocol error. */
+    {
+        DEFER_CLEANUP(struct s2n_connection *conn = s2n_connection_new(S2N_CLIENT),
+                s2n_connection_ptr_free);
+        EXPECT_NOT_NULL(conn);
+        EXPECT_SUCCESS(s2n_connection_set_config(conn, config));
+
+        conn->server_protocol_version = S2N_TLS12;
+        conn->client_protocol_version = S2N_TLS12;
+        conn->actual_protocol_version = S2N_TLS12;
+
+        DEFER_CLEANUP(struct s2n_stuffer in = { 0 }, s2n_stuffer_free);
+        EXPECT_SUCCESS(s2n_stuffer_growable_alloc(&in, 0));
+        EXPECT_SUCCESS(s2n_connection_set_recv_io_stuffer(&in, conn));
+
+        conn->handshake.handshake_type = NEGOTIATED | FULL_HANDSHAKE;
+        conn->handshake.message_number = SERVER_HELLO;
+
+        /* ServerHelloDone: type 14, zero-length body */
+        uint8_t server_hello_done[] = { 0x0E, 0x00, 0x00, 0x00 };
+        uint8_t trailing_byte[] = { 0x00 };
+
+        uint32_t length = sizeof(server_hello_message) + sizeof(server_cert)
+                + sizeof(server_hello_done) + sizeof(trailing_byte);
+        uint8_t record_header[5] = { TLS_HANDSHAKE, 0x03, 0x03, (length >> 8), length & 0xff };
+        EXPECT_SUCCESS(s2n_stuffer_write_bytes(&in, record_header, 5));
+        EXPECT_SUCCESS(s2n_stuffer_write_bytes(&in, server_hello_message,
+                sizeof(server_hello_message)));
+        EXPECT_SUCCESS(s2n_stuffer_write_bytes(&in, server_cert,
+                sizeof(server_cert)));
+        EXPECT_SUCCESS(s2n_stuffer_write_bytes(&in, server_hello_done,
+                sizeof(server_hello_done)));
+        EXPECT_SUCCESS(s2n_stuffer_write_bytes(&in, trailing_byte,
+                sizeof(trailing_byte)));
+
+        s2n_blocked_status blocked;
+        EXPECT_FAILURE_WITH_ERRNO(s2n_negotiate(conn, &blocked), S2N_ERR_BAD_MESSAGE);
+
+        /* The client stopped at CLIENT_KEY without sending it. */
+        EXPECT_EQUAL(s2n_conn_get_current_message_type(conn), CLIENT_KEY);
+    };
+
     END_TEST();
 }

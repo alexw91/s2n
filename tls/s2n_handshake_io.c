@@ -1419,6 +1419,10 @@ static int s2n_handshake_message_process(struct s2n_connection *conn, uint8_t re
 
         /* Do we need more data? This happens for message fragmentation */
         if (r == 1) {
+            /* Never leave peer bytes in conn->handshake.io once the state
+             * machine has advanced to a message we are supposed to send. The
+             * write path would treat them as our own and send them. */
+            POSIX_ENSURE(!CONNECTION_IS_WRITER(conn), S2N_ERR_BAD_MESSAGE);
             /* Break out of this inner loop, but since we're not changing the state, the
              * outer loop in s2n_handshake_io() will read another record.
              */
